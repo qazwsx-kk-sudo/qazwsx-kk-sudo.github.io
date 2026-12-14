@@ -1,61 +1,223 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>熊嘉舜 · 个人主页</title>
-  <style>
-    :root { --bg: #f7f7f5; --fg: #222; --muted: #666; --accent: #3a6ea5; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg); color: var(--fg);
-      line-height: 1.7; min-height: 100vh;
-      display: flex; flex-direction: column;
-    }
-    main { flex: 1; width: min(760px, 92vw); margin: 0 auto; padding: 64px 0; }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
-      background: linear-gradient(135deg, #3a6ea5, #7b9bcb);
-      color: #fff; font-size: 40px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 24px;
-    }
-    h1 { font-size: 2rem; margin-bottom: 8px; }
-    .role { color: var(--accent); font-weight: 600; margin-bottom: 24px; }
-    .intro { max-width: 640px; margin-bottom: 40px; }
-    .section-title { font-size: 1.1rem; margin: 32px 0 12px; }
-    ul { list-style: none; }
-    li { margin-bottom: 10px; padding-left: 20px; position: relative; }
-    li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer { text-align: center; color: var(--muted); padding: 32px; font-size: .9rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>熊嘉舜 · 个人作品集 / Xiong Jiashun · Portfolio</title>
+<meta name="description" content="熊嘉舜的个人作品集：图片方块化工具、3D 跑酷游戏小组项目。Portfolio of Xiong Jiashun — a CS student learning to build agentic AI products." />
+<style>
+  :root{
+    --bg:#0f1216;
+    --panel:#171c22;
+    --panel-2:#1e242c;
+    --line:#2a323c;
+    --ink:#eef2f5;
+    --muted:#9aa7b4;
+    --accent:#7cb342;
+    --accent-2:#4f9bd9;
+    --gold:#f2c14e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    background-image:
+      radial-gradient(900px 460px at 12% -10%, rgba(124,179,66,.16) 0%, transparent 60%),
+      radial-gradient(820px 420px at 96% 0%, rgba(79,155,217,.15) 0%, transparent 58%);
+    color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(880px,92vw);margin:0 auto;padding:56px 0 64px;}
+
+  /* ---------- 头部 ---------- */
+  .hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:26px;}
+  .avatar{
+    width:88px;height:88px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+    color:#0d1310;font-size:34px;font-weight:800;letter-spacing:.02em;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:5px 5px 0 rgba(0,0,0,.45);
+  }
+  h1{margin:0;font-size:clamp(26px,4.4vw,34px);line-height:1.15;letter-spacing:-.01em;}
+  h1 .en{display:block;font-size:.46em;font-weight:500;color:var(--muted);letter-spacing:.06em;margin-top:6px;}
+  .role{margin:10px 0 0;color:var(--accent);font-size:14px;font-weight:600;}
+  .role .en{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px;}
+
+  .intro{margin:0 0 40px;max-width:660px;color:#d8e0e7;font-size:15px;}
+  .intro .en{display:block;margin-top:6px;color:var(--muted);font-size:13px;}
+
+  /* ---------- 区块标题 ---------- */
+  section{margin-bottom:40px;}
+  h2{
+    margin:0 0 16px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;display:flex;align-items:center;gap:10px;
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* ---------- 关于 ---------- */
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:#d8e0e7;}
+  .facts li{padding-left:18px;position:relative;}
+  .facts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--accent);}
+  .facts .en{color:var(--muted);font-size:12.5px;}
+
+  /* ---------- 项目卡 ---------- */
+  .projects{display:grid;gap:16px;}
+  .project{
+    background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    padding:20px 20px 18px;transition:border-color .15s,transform .15s;
+  }
+  .project:hover{border-left-color:var(--gold);transform:translateY(-2px);}
+  .project .kicker{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;
+  }
+  .project .kicker .tag{
+    background:var(--panel-2);border:1px solid var(--line);padding:1px 7px;color:#c8d2dc;letter-spacing:.06em;
+  }
+  .project h3{margin:0 0 4px;font-size:19px;line-height:1.3;}
+  .project h3 .zh{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:3px;}
+  .project p{margin:10px 0 0;font-size:14px;color:#d8e0e7;}
+  .project p .en{display:block;margin-top:5px;color:var(--muted);font-size:12.5px;}
+  .project .note{
+    margin-top:12px;padding:9px 12px;background:rgba(124,179,66,.08);
+    border-left:2px solid rgba(124,179,66,.6);font-size:13px;color:#cfdcc6;
+  }
+  .project .note b{color:#e6efdc;}
+  .project .note .en{display:block;margin-top:5px;color:#9aa7b4;font-size:12.5px;}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .links a{
+    display:inline-block;font-size:13px;font-weight:600;text-decoration:none;
+    padding:7px 14px;border:1px solid var(--line);color:var(--ink);background:var(--panel-2);
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .links a.primary{background:var(--accent);border-color:var(--accent);color:#0d1310;}
+  .links a:hover{border-color:var(--gold);color:var(--gold);}
+  .links a.primary:hover{background:#8ac74c;border-color:#8ac74c;color:#0d1310;}
+
+  /* ---------- 联系 / 底部 ---------- */
+  .contact{font-size:14px;color:#d8e0e7;margin:0;}
+  .contact a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(79,155,217,.45);}
+  .contact a:hover{color:#7cc0f0;border-bottom-color:#7cc0f0;}
+  .contact .en{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;}
+  footer{
+    margin-top:8px;padding-top:20px;border-top:1px solid var(--line);
+    color:#7b8794;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  footer a{color:#9aa7b4;text-decoration:none;}
+  footer a:hover{color:var(--gold);}
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width:640px){
+    .wrap{padding:34px 0 44px;}
+    .hero{gap:16px;}
+    .avatar{width:64px;height:64px;font-size:26px;box-shadow:4px 4px 0 rgba(0,0,0,.45);}
+    .intro{font-size:14px;}
+    .project{padding:16px;}
+    .project h3{font-size:17px;}
+    .links a{flex:1 1 auto;text-align:center;}
+    footer{flex-direction:column;gap:6px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .project{transition:none;}
+    .project:hover{transform:none;}
+  }
+</style>
 </head>
 <body>
-  <main>
-    <div class="avatar">熊</div>
-    <h1>熊嘉舜</h1>
-    <div class="role">计算机专业 · AI 产品学习者 · 游戏设计爱好者</div>
-    <p class="intro">
-      你好，我是熊嘉舜。计算机专业在读，目前在学习如何构建 AI 产品，
-      同时对游戏设计很感兴趣。这里是我的个人主页。
+<div class="wrap">
+
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">熊</div>
+    <div>
+      <h1>熊嘉舜<span class="en">Xiong Jiashun</span></h1>
+      <p class="role">
+        计算机专业学生 · 在学 AI 产品 · 喜欢游戏设计
+        <span class="en">CS student · learning to build agentic AI products · into game design</span>
+      </p>
+    </div>
+  </header>
+
+  <p class="intro">
+    我在大湾区大学读计算机。这个站点收着我做完的小项目：源码、能点的演示，以及它们各自还没解决的问题。
+    <span class="en">I study computer science at Great Bay University. This site collects the small projects I finish — with source, a demo you can click, and an honest note on what still does not work.</span>
+  </p>
+
+  <section>
+    <h2>项目 Projects</h2>
+    <div class="projects">
+
+      <!-- 个人项目 -->
+      <article class="project">
+        <div class="kicker">
+          <span class="tag">个人项目 Individual</span>
+          <span>2026 · HTML / CSS / JS · Canvas</span>
+        </div>
+        <h3>Picture Minecrafting<span class="zh">图片方块化：把照片变成方块像素画</span></h3>
+        <p>
+          想把自己的照片变成 Minecraft 那种方块画，但网上的工具都要先把图片传到别人的服务器上。所以我写了一个纯浏览器的：不上传、不联网，拖动滑块就能实时看到方块变粗变细。
+          <span class="en">A browser-only tool that re-tiles a photo into coloured blocks. Nothing is uploaded, it works offline, and the preview updates live while you drag the block-size slider.</span>
+        </p>
+        <p class="note">
+          <b>还没做好：</b>目前只做“块内平均色”，还没做调色板量化；超大图会先缩小再处理，下一步想搬进 Web Worker。
+          <span class="en">Next: palette quantisation, a before/after slider, and moving the pixel loop into a Web Worker so full-resolution images stay smooth.</span>
+        </p>
+        <div class="links">
+          <a class="primary" href="https://qazwsx-kk-sudo.github.io/picture-minecrafting/">试一下 Demo</a>
+          <a href="https://github.com/qazwsx-kk-sudo/picture-minecrafting">源码 Source</a>
+          <a href="https://github.com/qazwsx-kk-sudo/picture-minecrafting#readme">说明 README</a>
+        </div>
+      </article>
+
+      <!-- 小组项目 -->
+      <article class="project">
+        <div class="kicker">
+          <span class="tag">小组项目 Team · vibe code</span>
+          <span>Week 5 · Three.js</span>
+        </div>
+        <h3>3D 跑酷游戏 / 3D Parkour Game<span class="zh">三条跑道、跳跃滑铲、五个关卡和一个 Boss 战</span></h3>
+        <p>
+          四个人一起做的浏览器 3D 跑酷游戏。我负责的部分：把 Three.js 放进仓库，让游戏断网也能直接跑；修掉“再来一局”会停在加载页的路由 bug；合并组员的 PR，并把调试迭代记录写进 README。
+          <span class="en">A browser 3D parkour game built by a four-person team. My part: vendoring Three.js into the repo so the game runs offline, fixing the restart flow that got stuck on the loading screen, merging teammates' pull requests, and keeping the debug log in the README.</span>
+        </p>
+        <p class="note">
+          <b>怎么验证的：</b>本地起静态服务器逐关试玩，重点回归“暂停 → 重开”和断网刷新两种情况；每次合并后在 main 上再跑一遍。
+          <span class="en">Verified by serving the build locally and replaying every level, with regressions focused on pause → restart and on refreshing with the network off.</span>
+        </p>
+        <div class="links">
+          <a class="primary" href="https://yy6605.github.io/w05-3d-parkour-game/">试一下 Demo</a>
+          <a href="https://github.com/yy6605/w05-3d-parkour-game">源码 Source</a>
+          <a href="https://github.com/yy6605/w05-3d-parkour-game#readme">说明 README</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>关于 About</h2>
+    <ul class="facts">
+      <li>在读：大湾区大学 · 计算机专业 <span class="en">Great Bay University, Computer Science</span></li>
+      <li>在学：用 vibe coding 做 agentic AI 产品 <span class="en">Building agentic AI products with vibe coding</span></li>
+      <li>感兴趣：游戏设计、计算机视觉、网页里的图形与交互 <span class="en">Game design, computer vision, graphics and interaction on the web</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>联系 Contact</h2>
+    <p class="contact">
+      <a href="https://github.com/qazwsx-kk-sudo">github.com/qazwsx-kk-sudo</a>
+      <span class="en">Issues and pull requests on either project are the fastest way to reach me.</span>
     </p>
+  </section>
 
-    <div class="section-title">关于我</div>
-    <ul>
-      <li>专业：计算机</li>
-      <li>正在学习：构建 AI 产品（Agentic AI with Vibe Coding）</li>
-      <li>兴趣：游戏设计</li>
-    </ul>
+  <footer>
+    <span>© <span id="year"></span> 熊嘉舜 · Xiong Jiashun</span>
+    <span>Built with GitHub Pages · <a href="https://github.com/qazwsx-kk-sudo/qazwsx-kk-sudo.github.io">站点源码</a></span>
+  </footer>
 
-    <div class="section-title">联系我</div>
-    <ul>
-      <li>GitHub：<a href="https://github.com/qazwsx-kk-sudo">github.com/qazwsx-kk-sudo</a></li>
-    </ul>
-  </main>
-  <footer>© <span id="year"></span> 熊嘉舜 · Built with GitHub Pages</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -1,25 +1,26 @@
-# GitHub Homepage
+# 熊嘉舜 · Portfolio homepage
 
-This is the source for a personal homepage published with GitHub Pages.
+Source for my personal homepage, published with GitHub Pages at **https://qazwsx-kk-sudo.github.io/**.
 
-## How to preview it
+The page is a single self-contained `index.html` — no build step, no dependencies, no external fonts or scripts.
 
-1. **Locally (no server needed):** double-click `index.html` to open it in a browser.
-2. **Locally (optional, with a tiny server):**
-   ```bash
-   # from this folder
-   python -m http.server 8000
-   # then open http://localhost:8000
-   ```
+## What is on it
 
-## Before publishing
+- A short bilingual (Chinese / English) introduction.
+- **Projects**: two entries, each with source, a live demo and a note on what is still unfinished.
+  - *Picture Minecrafting* — my own tool: [source](https://github.com/qazwsx-kk-sudo/picture-minecrafting) · [demo](https://qazwsx-kk-sudo.github.io/picture-minecrafting/)
+  - *3D Parkour Game* — the Week 5 team project (team `vibe code`), with my own contribution listed: [source](https://github.com/yy6605/w05-3d-parkour-game) · [demo](https://yy6605.github.io/w05-3d-parkour-game/)
+- A short About block and GitHub contact.
 
-- Replace the placeholder name and intro in `index.html` with your own content.
-- Create a **public** repository named `<your-username>.github.io` on GitHub.
-- Put `index.html` at the repository root, commit and push it.
-- Enable **GitHub Pages** in the repository's **Settings → Pages**, source `main` branch / root.
-- Your site will be live at `https://<your-username>.github.io/`.
+## Preview locally
 
-## Files
+- Double-click `index.html`, or
+- `python -m http.server 8000` in this folder and open http://127.0.0.1:8000/
 
-- `index.html` — the homepage (single page, no dependencies).
+## Publishing
+
+GitHub Pages serves the `main` branch, root folder (`/`). Push to `main` and the site updates within a minute or two.
+
+## Keeping it current
+
+When a project changes, update its card here too: the link, the one-line description, and the "next" note. The point of the page is that every claim on it is still true.
